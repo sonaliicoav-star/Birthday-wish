@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday! 🎉</title>
+  <style>
+    body {
+      background-color: #ffe6e6;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+    .screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .hidden {
+      display: none;
+    }
+    .interactive-item {
+      font-size: 100px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+    }
+    .interactive-item:hover {
+      transform: scale(1.1);
+    }
+    .interactive-item:active {
+      transform: scale(0.95);
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #ff6666;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    button:hover {
+      background-color: #ff4d4d;
+    }
+    h1 { color: #ff4d4d; margin: 0; }
+    h2 { color: #555; font-size: 20px; }
+    p { color: #777; font-size: 16px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- SCREEN 1: Welcome -->
+    <div id="screen1" class="screen">
+      <h1>Happy Birthday! 🎉</h1>
+      <p>I made a little digital surprise just for you.</p>
+      <button onclick="nextScreen(2)">Open Surprise 🎁</button>
+    </div>
+
+    <!-- SCREEN 2: The Cake & Wish -->
+    <div id="screen2" class="screen hidden">
+      <h2>Tap the cake to make a wish!</h2>
+      <div class="interactive-item" onclick="nextScreen(3)">🎂</div>
+    </div>
+
+    <!-- SCREEN 3: The Candle -->
+    <div id="screen3" class="screen hidden">
+      <h2 id="candle-text">Now, blow out the candle! (Tap it)</h2>
+      <div id="candle" class="interactive-item" onclick="blowCandle()">🕯️</div>
+    </div>
+
+    <!-- SCREEN 4: Final Message -->
+    <div id="screen4" class="screen hidden">
+      <h1>✨ Best Wishes! ✨</h1>
+      <p>May all your dreams and wishes come true today and always. Have a fantastic day!</p>
+    </div>
+  </div>
+
+  <script>
+    function nextScreen(screenNum) {
+      document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.add('hidden');
+      });
+      document.getElementById('screen' + screenNum).classList.remove('hidden');
+    }
+
+    function blowCandle() {
+      document.getElementById('candle').innerText = "💨";
+      document.getElementById('candle-text').innerText = "Whoosh!";
+      setTimeout(() => {
+        nextScreen(4);
+      }, 1200);
+    }
+  </script>
+</body>
+</html>
